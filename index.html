@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FFD600">
+    <meta name="description" content="ArtBike em Tramandaí: oficina especializada, peças e acessórios, manutenção de bikes elétricas e esteiras, montagem para empresas e restauração.">
+    <title>ArtBike | Oficina, bicicletas e acessórios em Tramandaí</title>
+    <link rel="icon" type="image/webp" href="assets/icon/favicom.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="ArtBike, início">
+        <img class="header-logo" src="assets/header2.webp" alt="ArtBike — Oficina especializada" width="1280" height="492">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Abrir menu</span><i></i><i></i>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#parceiros">Parceiros</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Como chegar</a>
+      </nav>
+      <a class="header-contact" href="https://wa.me/5551997099486" target="_blank" rel="noopener noreferrer">
+        <img class="whatsapp-logo" src="assets/icon/whatsapp.png" alt=""> Fale com a oficina
+      </a>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-label="Fachada da ArtBike em Tramandaí">
+        <div class="hero-image" aria-hidden="true"></div>
+      </section>
+
+      <section class="hero-copy-section" aria-labelledby="hero-title">
+        <div class="hero-content" id="hero-section">
+          <p class="eyebrow hero-eyebrow"><span></span> BICICLETAS · OFICINA · ACESSÓRIOS</p>
+          <h1 id="hero-title">Sua próxima volta<br>começa <em>bem cuidada.</em></h1>
+          <p class="hero-intro">Oficina especializada, peças e acessórios nacionais e importados — com atendimento direto no centro de Tramandaí.</p>
+          <div class="hero-actions">
+            <a class="button button-whatsapp" href="https://wa.me/5551997099486?text=Ol%C3%A1%2C%20ArtBike!%20Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">
+              <img class="whatsapp-logo" src="assets/icon/whatsapp.png" alt=""> Chamar no WhatsApp
+            </a>
+            <a class="button button-outline" href="#servicos">Conheça os serviços <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="hero-services" aria-label="Principais serviços">
+            <li>Revisão e limpeza</li><li>Bike elétrica</li><li>Esteiras</li><li>Restauração</li><li>Busca e entrega*</li>
+          </ul>
+        </div>
+        <div class="hero-meta">
+          <a class="hero-scroll" href="#cuidado"><span></span> Role para conhecer</a>
+          <div class="hero-index" aria-hidden="true">01 <span>/</span> 04</div>
+        </div>
+      </section>
+
+      <section class="intro-section section-pad" id="cuidado">
+        <div class="section-kicker"><span>01</span> CUIDADO QUE ACOMPANHA VOCÊ</div>
+        <div class="intro-grid">
+          <h2>Pedalar tranquilo<br>muda <em>tudo.</em></h2>
+          <div class="intro-copy">
+            <p>Freios que pedem atenção, marchas desreguladas ou uma peça difícil de encontrar não precisam virar um problema maior. Na ArtBike, você conversa direto com a oficina e encontra cuidado para sua bicicleta — e para outros equipamentos.</p>
+            <a class="text-link" href="#servicos">Veja como podemos ajudar</a>
+          </div>
+        </div>
+        <div class="pain-grid">
+          <article class="pain-card">
+            <span class="pain-number">01 / SEGURANÇA</span>
+            <h3>Bike falhando?</h3>
+            <p>Revisão, limpeza e troca de peças para ajudar sua bicicleta a voltar à rotina.</p>
+          </article>
+          <article class="pain-card">
+            <span class="pain-number">02 / PRATICIDADE</span>
+            <h3>Equipamento difícil de levar?</h3>
+            <p>Consulte a disponibilidade e os valores de busca e entrega em Tramandaí.</p>
+          </article>
+          <article class="pain-card">
+            <span class="pain-number">03 / SOLUÇÃO</span>
+            <h3>É elétrica, esteira ou clássica?</h3>
+            <p>Conte o que precisa: atendemos bikes elétricas, esteiras e restaurações.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="services-section section-pad" id="servicos">
+        <div class="section-kicker"><span>02</span> OFICINA E LOJA</div>
+        <div class="section-heading">
+          <div><h2>Do ajuste fino<br>à <em>nova história.</em></h2></div>
+          <p>Um só lugar para cuidar da sua bike, encontrar peças e tirar projetos do papel.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card service-feature">
+            <span class="service-icon" aria-hidden="true">↗</span>
+            <span class="service-label">01 / BICICLETAS</span>
+            <h3>Revisão, limpeza<br>e troca de peças</h3>
+            <p>Cuidado para componentes, freios e câmbios. Converse com a equipe sobre o que sua bike precisa.</p>
+            <a href="https://wa.me/5551997099486?text=Ol%C3%A1!%20Quero%20consultar%20sobre%20revis%C3%A3o%20da%20minha%20bike." target="_blank" rel="noopener noreferrer">Consultar serviço</a>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">⌁</span>
+            <span class="service-label">02 / TECNOLOGIA</span>
+            <h3>Bikes elétricas<br>e esteiras</h3>
+            <p>Manutenção para bikes elétricas e esteiras. Fale com a oficina para avaliar seu equipamento.</p>
+            <a href="https://wa.me/5551997099486?text=Ol%C3%A1!%20Quero%20consultar%20uma%20manuten%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">Fale com a oficina</a>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">▤</span>
+            <span class="service-label">03 / EMPRESAS</span>
+            <h3>Montagem para<br>sua empresa</h3>
+            <p>Planejamento e montagem de bicicletas para empresas. Conte o tamanho do seu projeto.</p>
+            <a href="https://wa.me/5551997099486?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20montagem%20de%20bicicletas%20para%20empresa." target="_blank" rel="noopener noreferrer">Conversar sobre o projeto</a>
+          </article>
+          <article class="service-card service-restoration">
+            <span class="service-icon" aria-hidden="true">✳</span>
+            <span class="service-label">04 / RESTAURAÇÃO</span>
+            <h3>Clássicas com<br>uma nova vida</h3>
+            <p>Restauração de bicicletas, incluindo modelos clássicos como a Barra Forte.</p>
+            <a href="#galeria">Ver restauração na galeria</a>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">＋</span>
+            <span class="service-label">05 / LOJA</span>
+            <h3>Peças e acessórios</h3>
+            <p>Opções nacionais e importadas para equipar sua bike. Consulte disponibilidade.</p>
+            <a href="https://wa.me/5551997099486?text=Ol%C3%A1!%20Quero%20consultar%20pe%C3%A7as%20e%20acess%C3%B3rios." target="_blank" rel="noopener noreferrer">Consultar disponibilidade</a>
+          </article>
+          <article class="service-card service-pickup">
+            <span class="service-icon" aria-hidden="true">⌖</span>
+            <span class="service-label">06 / MAIS PRATICIDADE</span>
+            <h3>Busca e entrega*</h3>
+            <p>Consulte a área atendida, disponibilidade e valores pelo WhatsApp.</p>
+            <a href="https://wa.me/5551997099486?text=Ol%C3%A1!%20Quero%20consultar%20valores%20de%20busca%20e%20entrega." target="_blank" rel="noopener noreferrer">Consultar valores</a>
+          </article>
+        </div>
+        <p class="service-note">*Busca e entrega mediante consulta de disponibilidade e valores.</p>
+      </section>
+
+      <section class="rider-section" aria-labelledby="rider-title">
+        <div class="rider-copy">
+          <p class="section-kicker"><span>03</span> SUA BIKE. SEU CAMINHO.</p>
+          <h2 id="rider-title">Mais tempo<br>para <em>pedalar.</em></h2>
+          <p>Da escolha de uma peça ao cuidado da oficina, conte com atendimento local para seguir em movimento.</p>
+          <a class="button button-dark" href="https://wa.me/5551997099486" target="_blank" rel="noopener noreferrer">Vamos conversar</a>
+        </div>
+        <div class="rider-visual"><img src="assets/ciclista.webp" alt="Ciclista em uma bicicleta de montanha" loading="lazy" width="1167" height="1200"></div>
+        <span class="rider-stamp" aria-hidden="true">PEDALE<br>DO SEU<br>JEITO</span>
+      </section>
+
+      <section class="partners-section section-pad" id="parceiros">
+        <div class="section-kicker"><span>04</span> MARCAS QUE FAZEM PARTE DA NOSSA LOJA</div>
+        <div class="partners-heading">
+          <h2>Nossos <em>Parceiros</em></h2>
+          <p>Marcas nacionais e internacionais presentes entre as opções da ArtBike.</p>
+        </div>
+        <div class="logo-marquee" role="group" aria-label="Marcas parceiras">
+          <div class="logo-track">
+            <div class="logo-set" aria-hidden="false"></div>
+            <div class="logo-set" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section section-pad" id="galeria">
+        <div class="section-kicker"><span>05</span> UM POUCO DO NOSSO TRABALHO</div>
+        <div class="gallery-heading">
+          <div><h2>Bikes, oficina<br>e <em>restauração.</em></h2></div>
+          <p>Conheça algumas bicicletas e o cuidado dedicado a uma clássica Barra Forte.</p>
+        </div>
+        <div class="gallery-carousel" role="region" aria-roledescription="carrossel" aria-label="Galeria de bicicletas e restaurações">
+          <div class="gallery-viewport">
+            <div class="gallery-track" aria-live="off"></div>
+          </div>
+          <div class="gallery-controls">
+            <p class="gallery-count" aria-live="polite"><span class="current-slide">01</span><span class="count-divider">/</span><span class="total-slides">26</span></p>
+            <div class="gallery-dots" role="group" aria-label="Escolher imagem"></div>
+            <div class="gallery-arrows">
+              <button class="gallery-prev" type="button" aria-label="Imagem anterior">←</button>
+              <button class="gallery-next" type="button" aria-label="Próxima imagem">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="gallery-lightbox" aria-label="Visualização ampliada da foto">
+        <button class="gallery-lightbox-close" type="button" aria-label="Fechar foto">×</button>
+        <img class="gallery-lightbox-image" alt="">
+        <p class="gallery-lightbox-caption"></p>
+      </dialog>
+
+      <section class="process-section section-pad" id="atendimento">
+        <div class="process-title">
+          <p class="section-kicker"><span>06</span> SEM COMPLICAÇÃO</p>
+          <h2>Da conversa<br>à <em>solução.</em></h2>
+          <p>Fale direto com a ArtBike e combine o melhor caminho para o seu serviço.</p>
+        </div>
+        <ol class="process-steps">
+          <li><span>01</span><div><h3>Chame no WhatsApp</h3><p>Conte o que precisa para sua bike, esteira ou projeto.</p></div></li>
+          <li><span>02</span><div><h3>Avalie com a oficina</h3><p>Consulte serviço, peças, prazo e possibilidade de busca e entrega.</p></div></li>
+          <li><span>03</span><div><h3>Combine os próximos passos</h3><p>Alinhe a execução na oficina e a retirada ou entrega do equipamento.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="contact-section" id="contato">
+        <div class="contact-main">
+          <p class="section-kicker"><span>07</span> ARTBIKE · TRAMANDAÍ</p>
+          <h2>Pronto para<br>seguir <em>rodando?</em></h2>
+          <p>Fale com a equipe para consultar serviços, peças e valores.</p>
+          <a class="button button-whatsapp" href="https://wa.me/5551997099486" target="_blank" rel="noopener noreferrer"><img class="whatsapp-logo" src="assets/icon/whatsapp.png" alt=""> Chamar no WhatsApp</a>
+        </div>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span>VISITE A LOJA</span>
+            <address>Avenida Fernandes Bastos, 550<br>Centro · Tramandaí - RS<br>CEP 95590-000</address>
+            <a href="https://maps.google.com/?q=Avenida+Fernandes+Bastos,+550,+Tramandai+-+RS" target="_blank" rel="noopener noreferrer">Abrir no mapa<br><img class="contact-map-logo" src="assets/icon/google-maps-seeklogo.png" alt="Google Maps"></a>
+          </div>
+          <div class="contact-item">
+            <span>FALE COM A ARTBIKE</span>
+            <a href="tel:+555136614337">(51) 3661-4337 <small>Telefone fixo</small></a>
+            <a href="https://wa.me/5551997099486" target="_blank" rel="noopener noreferrer"><img class="contact-icon" src="assets/icon/whatsapp.png" alt=""> (51) 99709-9486 <small>WhatsApp</small></a>
+            <a href="mailto:artbiketdai@yahoo.com.br"><img class="contact-icon" src="assets/icon/gmail%20(1).png" alt=""> artbiketdai@yahoo.com.br</a>
+          </div>
+          <div class="contact-item">
+            <span>ACOMPANHE</span>
+            <a href="https://www.facebook.com/artbike.tramandai/?locale=pt_BR" target="_blank" rel="noopener noreferrer"><img class="contact-icon" src="assets/icon/facebook%20(2).png" alt=""> Facebook</a>
+            <a href="https://www.instagram.com/cristiano_artbike/" target="_blank" rel="noopener noreferrer"><img class="contact-icon" src="assets/icon/instagran.png" alt=""> Instagram</a>
+          </div>
+          <p class="pickup-note">*Busca e entrega: consulte valores e disponibilidade.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand-area">
+        <a class="brand brand-footer" href="#inicio" aria-label="ArtBike, voltar ao início">
+          <img class="footer-logo" src="assets/icon/artbike.png" alt="Logo da ArtBike" width="119" height="74">
+        </a>
+        <div class="footer-copy">
+          <p>Bicicletas, oficina, peças e acessórios.</p>
+          <small>© <span id="current-year"></span> ArtBike. Todos os direitos reservados.</small>
+        </div>
+      </div>
+      <a href="#inicio" class="back-top">Voltar ao topo ↑</a>
+      <div class="portfolio-badge">
+        <a href="https://portfolio-efcode.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Clique na imagem e peça seu site" data-portfolio-badge>
+          <img src="assets/logos/logo-ef.png" alt="" width="1774" height="1000">
+          <span>clique na imagen e peça seu site</span>
+        </a>
+      </div>
+    </footer>
+    <a class="floating-whatsapp" href="https://wa.me/5551997099486" target="_blank" rel="noopener noreferrer" aria-label="Fale com a ArtBike pelo WhatsApp">
+      <img class="whatsapp-logo" src="assets/icon/whatsapp.png" alt=""><b>WhatsApp</b>
+    </a>
+  </body>
+</html>
