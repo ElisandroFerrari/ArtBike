@@ -20,9 +20,9 @@ const galleryImages = [
       kind: "BICICLETAS"
     };
   }),
-  { src: "assets/Reformas/reformas-01.webp", alt: "Bicicleta clássica durante o processo de restauração", title: "Restauração de clássicas", kind: "RESTAURAÇÃO" },
-  { src: "assets/Reformas/reformas-04.webp", alt: "Bicicleta clássica em detalhe durante a restauração", title: "Detalhes da restauração", kind: "RESTAURAÇÃO" },
-  { src: "assets/Reformas/reformas-08.webp", alt: "Detalhe do emblema de uma bicicleta clássica restaurada", title: "Acabamento e detalhes", kind: "RESTAURAÇÃO" }
+  { src: "assets/Reformas/reformas-01.webp", alt: "Bicicleta clássica durante o processo de reforma", title: "Reformas de clássicas", kind: "REFORMAS" },
+  { src: "assets/Reformas/reformas-04.webp", alt: "Bicicleta clássica em detalhe durante a reforma", title: "Detalhes da reforma", kind: "REFORMAS" },
+  { src: "assets/Reformas/reformas-08.webp", alt: "Detalhe do emblema de uma bicicleta clássica reformada", title: "Acabamento e detalhes", kind: "REFORMAS" }
 ];
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -140,7 +140,7 @@ runSafely("Gallery initialization", () => {
 
   galleryImages.forEach((item, index) => {
     const card = document.createElement("article");
-    card.className = `gallery-card${item.kind === "RESTAURAÇÃO" ? " is-restoration" : ""}`;
+    card.className = `gallery-card${item.kind === "REFORMAS" ? " is-restoration" : ""}`;
     const photo = document.createElement("button");
     photo.className = "gallery-photo";
     photo.type = "button";
