@@ -10,20 +10,62 @@ const partnerLogos = [
   ["vzan-seeklogo.png", "VZAN"]
 ];
 
-const galleryImages = [
-  ...Array.from({ length: 23 }, (_, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    return {
-      src: `assets/bicicletas/bicicletas-${number}.webp`,
-      alt: `Bicicleta ${number} da galeria ArtBike`,
-      title: `Bicicleta ${number}`,
-      kind: "BICICLETAS"
-    };
-  }),
-  { src: "assets/Reformas/reformas-01.webp", alt: "Bicicleta clássica durante o processo de reforma", title: "Reformas de clássicas", kind: "REFORMAS" },
-  { src: "assets/Reformas/reformas-04.webp", alt: "Bicicleta clássica em detalhe durante a reforma", title: "Detalhes da reforma", kind: "REFORMAS" },
-  { src: "assets/Reformas/reformas-08.webp", alt: "Detalhe do emblema de uma bicicleta clássica reformada", title: "Acabamento e detalhes", kind: "REFORMAS" }
-];
+const galleryConfigurations = {
+  bikes: {
+    folder: "bikes",
+    title: "Bicicletas",
+    label: "BIKES",
+    files: [
+      "bicicletas 1.webp", "bicicletas-07.webp", "bicicletas-08.webp", "bicicletas-09.webp",
+      "bicicletas-10.webp", "bicicletas-11.webp", "bicicletas-12.webp", "bicicletas-13.webp",
+      "bicicletas-14.webp", "bicicletas-15.webp", "bicicletas-16.webp", "bicicletas-17.webp",
+      "bicicletas-18.webp", "bicicletas-19.webp", "bicicletas-20.webp", "bicicletas-21.webp",
+      "bicicletas-22.webp", "bicicletas-23.webp", "bicicletas2.webp", "bicicletas3.webp",
+      "bicicletas4.webp", "bicicletas5.webp", "bicicletas6.webp", "bike-GTA.webp",
+      "bike-gta-aro29.webp", "bike-high-one.webp"
+    ]
+  },
+  "bikes-eletricas": {
+    folder: "bikes-eletricas",
+    title: "Bikes elétricas",
+    label: "ELÉTRICAS",
+    files: ["bke 1.webp", "bke2.webp", "bke3.webp", "bke4.webp", "bke5.webp"]
+  },
+  esteiras: {
+    folder: "esteiras",
+    title: "Esteiras",
+    label: "ESTEIRAS",
+    files: ["E-1.webp", "E-2.webp", "E-3.webp", "E-4.webp", "E-5.webp"]
+  },
+  pecas: {
+    folder: "peças",
+    title: "Peças e acessórios",
+    label: "PEÇAS",
+    files: [
+      "acessórios.webp", "aros.webp", "bancos.webp", "garfo-absolute.webp",
+      "kit-pé-de-vela.webp", "kit-relaçao.webp", "manetes.webp", "pedais-GTS.webp",
+      "pneus-cameras.webp", "punhos.webp", "quadros-highone.webp", "trocadores.webp"
+    ]
+  },
+  reformas: {
+    folder: "reformas",
+    title: "Reformas",
+    label: "REFORMAS",
+    files: [
+      "WhatsApp Image 2026-12-08 at 11.01.08 (1).webp",
+      "WhatsApp Image 2026-12-08 at 11.01.08 (2).webp",
+      "WhatsApp Image 2026-12-08 at 11.01.08.webp",
+      "WhatsApp Image 2026-12-08 at 11.01.09 (1).webp",
+      "WhatsApp Image 2026-12-08 at 11.01.09.webp",
+      "WhatsApp Image 2026-12-08 at 11.02.45 (1).webp",
+      "WhatsApp Image 2026-12-08 at 11.02.45 (2).webp",
+      "WhatsApp Image 2026-12-08 at 11.02.45.webp",
+      "WhatsApp Image 2026-12-08 at 11.02.46.webp",
+      "reformas-01.webp", "reformas-02.webp", "reformas-03.webp", "reformas-04.webp",
+      "reformas-05.webp", "reformas-06.webp", "reformas-07.webp", "reformas-08.webp"
+    ]
+  }
+};
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 if (reducedMotion.matches) document.documentElement.classList.add("motion-reduced");
@@ -39,6 +81,108 @@ function runSafely(label, callback) {
 function safeHandler(label, callback) {
   return (...args) => runSafely(`${label} event`, () => callback(...args));
 }
+
+function setupGalleryModal() {
+  const modal = document.querySelector(".gallery-modal");
+  if (!modal) {
+    console.error("Gallery modal is missing from the page.");
+    return null;
+  }
+
+  const modalImage = modal.querySelector(".gallery-modal-image");
+  const modalCaption = modal.querySelector(".gallery-modal-caption");
+  const modalError = modal.querySelector(".gallery-modal-error");
+  const closeButton = modal.querySelector(".gallery-modal-close");
+  if (!modalImage || !modalCaption || !modalError || !closeButton) {
+    console.error("Gallery modal is missing a required image, caption, error message, or close button.");
+    return null;
+  }
+
+  let opener = null;
+  let fallbackOpen = false;
+
+  function finishClosing() {
+    document.body.classList.remove("gallery-modal-open");
+    document.dispatchEvent(new CustomEvent("gallery-modal-close"));
+    if (opener?.isConnected) opener.focus();
+    opener = null;
+  }
+
+  function closeModal() {
+    if (fallbackOpen || typeof modal.close !== "function") {
+      fallbackOpen = false;
+      modal.classList.remove("gallery-modal-fallback");
+      modal.removeAttribute("open");
+      finishClosing();
+      return;
+    }
+    if (modal.open) modal.close();
+  }
+
+  function openModal(item, configuration, trigger) {
+    opener = trigger;
+    modalImage.alt = `${configuration.title}: ${item.file.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}`;
+    modalImage.src = item.src;
+    modalCaption.textContent = `${configuration.title} · ${configuration.label}`;
+    modalError.hidden = true;
+    document.body.classList.add("gallery-modal-open");
+
+    try {
+      if (typeof modal.showModal === "function" && !modal.open) {
+        modal.showModal();
+      } else if (typeof modal.showModal !== "function") {
+        fallbackOpen = true;
+        modal.classList.add("gallery-modal-fallback");
+        modal.setAttribute("open", "");
+      }
+    } catch (error) {
+      console.error("Could not open the gallery modal with the native dialog API.", error);
+      fallbackOpen = true;
+      modal.classList.add("gallery-modal-fallback");
+      modal.setAttribute("open", "");
+    }
+
+    closeButton.focus();
+    document.dispatchEvent(new CustomEvent("gallery-modal-open"));
+  };
+
+  closeButton.addEventListener("click", safeHandler("Gallery modal close", closeModal));
+  modal.addEventListener("click", safeHandler("Gallery modal backdrop", (event) => {
+    if (event.target === modal) closeModal();
+  }));
+  modal.addEventListener("close", safeHandler("Gallery modal closed", () => {
+    fallbackOpen = false;
+    modal.classList.remove("gallery-modal-fallback");
+    finishClosing();
+  }));
+  modal.addEventListener("cancel", safeHandler("Gallery modal cancel", (event) => {
+    event.preventDefault();
+    closeModal();
+  }));
+  document.addEventListener("keydown", safeHandler("Gallery modal Escape key", (event) => {
+    if (event.key !== "Escape" || !modal.open) return;
+    event.preventDefault();
+    closeModal();
+  }), true);
+  modal.addEventListener("keydown", safeHandler("Gallery modal keyboard interaction", (event) => {
+    if (!fallbackOpen) return;
+    if (event.key === "Tab") {
+      event.preventDefault();
+      closeButton.focus();
+    }
+  }));
+  modalImage.addEventListener("error", safeHandler("Gallery modal image", () => {
+    modalError.hidden = false;
+    console.error(`Could not load enlarged gallery image: ${modalImage.currentSrc || modalImage.src}`);
+  }));
+  modalImage.addEventListener("load", safeHandler("Gallery modal image", () => {
+    modalError.hidden = true;
+  }));
+
+  return openModal;
+}
+
+const openGalleryModal = setupGalleryModal();
 
 runSafely("Footer year initialization", () => {
   const currentYear = document.querySelector("#current-year");
@@ -99,180 +243,368 @@ runSafely("Partner logos initialization", () => {
   });
 });
 
-runSafely("Gallery initialization", () => {
-  const galleryTrack = document.querySelector(".gallery-track");
-  const galleryDots = document.querySelector(".gallery-dots");
-  const galleryCurrent = document.querySelector(".current-slide");
-  const galleryTotal = document.querySelector(".total-slides");
-  const galleryViewport = document.querySelector(".gallery-viewport");
-  const galleryPrev = document.querySelector(".gallery-prev");
-  const galleryNext = document.querySelector(".gallery-next");
-  const galleryLightbox = document.querySelector(".gallery-lightbox");
-  const galleryLightboxImage = document.querySelector(".gallery-lightbox-image");
-  const galleryLightboxCaption = document.querySelector(".gallery-lightbox-caption");
-  const galleryLightboxClose = document.querySelector(".gallery-lightbox-close");
-  if (!galleryTrack || !galleryDots || !galleryCurrent || !galleryTotal || !galleryViewport || !galleryPrev || !galleryNext) {
-    console.error("Gallery initialization skipped because required elements are missing.");
-    return;
+function initializeGallery(carousel) {
+  const key = carousel.dataset.gallery;
+  const configuration = galleryConfigurations[key];
+  const direction = carousel.dataset.direction;
+  const viewport = carousel.querySelector(".gallery-viewport");
+  const track = carousel.querySelector(".gallery-track");
+  const current = carousel.querySelector(".current-slide");
+  const total = carousel.querySelector(".total-slides");
+  const previous = carousel.querySelector(".gallery-prev");
+  const next = carousel.querySelector(".gallery-next");
+  const controls = carousel.querySelector(".gallery-controls");
+  const emptyMessage = carousel.querySelector(".gallery-empty");
+
+  if (!configuration || !viewport || !track || !current || !total || !previous || !next || !controls || !emptyMessage) {
+    console.error(`Gallery "${key || "unknown"}" is missing configuration or required elements.`);
+    return null;
   }
-  if (!galleryLightbox || !galleryLightboxImage || !galleryLightboxCaption || !galleryLightboxClose) {
-    console.error("Gallery lightbox is missing required elements.");
+  if (direction !== "left" && direction !== "right") {
+    console.error(`Gallery "${key}" has an invalid direction: "${direction}".`);
+    emptyMessage.hidden = false;
+    controls.hidden = true;
+    return null;
   }
 
-  let galleryIndex = 0;
-  let galleryTimer;
-  let galleryTouchTimer;
-  let galleryDotCount = 0;
+  let items = configuration.files.map((file) => ({
+    file,
+    src: `assets/galeria/${encodeURIComponent(configuration.folder)}/${encodeURIComponent(file)}`
+  }));
+  const failedFiles = new Set();
+  let galleryIndex = items.length;
+  let renderVersion = 0;
+  let autoplayTimer = null;
+  let transitionTimer;
+  let resizeTimer;
+  let pointerStartX = null;
+  let pointerCurrentX = null;
+  let pointerId = null;
+  let suppressNextClick = false;
+  let suppressClickTimer = null;
+  let pointerInside = false;
+  let pointerActive = false;
+  let trackFrozen = false;
+  let keyboardFocusWithin = false;
+  let lastInputWasKeyboard = false;
+  const directionStep = direction === "left" ? 1 : -1;
 
-  function openGalleryImage(item) {
-    if (!galleryLightbox || !galleryLightboxImage || !galleryLightboxCaption) return;
-
-    try {
-      galleryLightboxImage.src = item.src;
-      galleryLightboxImage.alt = item.alt;
-      galleryLightboxCaption.textContent = `${item.title} — ${item.kind}`;
-      window.clearInterval(galleryTimer);
-      galleryLightbox.showModal();
-    } catch (error) {
-      console.error("Could not open the gallery image.", error);
+  function freezeTrack() {
+    if (trackFrozen) return;
+    const transform = window.getComputedStyle(track).transform;
+    if (transform !== "none") {
+      track.style.transition = "none";
+      track.style.transform = transform;
+      trackFrozen = true;
     }
   }
 
-  galleryImages.forEach((item, index) => {
-    const card = document.createElement("article");
-    card.className = `gallery-card${item.kind === "REFORMAS" ? " is-restoration" : ""}`;
-    const photo = document.createElement("button");
-    photo.className = "gallery-photo";
-    photo.type = "button";
-    photo.setAttribute("aria-label", `Ampliar foto: ${item.title}`);
-    photo.addEventListener("click", safeHandler("Gallery image", () => openGalleryImage(item)));
+  function resumeTrack() {
+    if (!trackFrozen) return;
+    trackFrozen = false;
+    track.style.transition = "";
+    updatePosition();
+  }
+
+  function updatePosition(instant = false, manual = false) {
+    const firstCard = track.querySelector(".gallery-card");
+    if (!firstCard) return;
+
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    if (!step) return;
+
+    if (instant) {
+      window.clearTimeout(transitionTimer);
+      track.style.removeProperty("--gallery-transition");
+      track.style.transition = "none";
+    } else if (manual) {
+      track.style.setProperty("--gallery-transition", "0.6s");
+      window.clearTimeout(transitionTimer);
+      transitionTimer = window.setTimeout(() => track.style.removeProperty("--gallery-transition"), 700);
+    }
+    track.style.transform = `translate3d(${-galleryIndex * step}px, 0, 0)`;
+    if (instant) {
+      track.offsetHeight;
+      track.style.transition = "";
+    }
+
+    const visibleIndex = ((galleryIndex % items.length) + items.length) % items.length;
+    current.textContent = String(visibleIndex + 1).padStart(2, "0");
+  }
+
+  function createCard(item, isClone, version, index) {
+    const card = document.createElement("figure");
+    card.className = "gallery-card";
+    if (isClone) card.setAttribute("aria-hidden", "true");
+
     const image = document.createElement("img");
     image.src = item.src;
-    image.alt = item.alt;
-    image.loading = index < 3 ? "eager" : "lazy";
+    const imageDescription = `${configuration.title}: ${item.file.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}`;
+    image.alt = isClone ? "" : imageDescription;
+    image.loading = isClone || index > 2 ? "lazy" : "eager";
     image.decoding = "async";
     image.width = 960;
-    image.height = 900;
-    const caption = document.createElement("div");
-    caption.className = "gallery-caption";
-    const title = document.createElement("h3");
-    title.textContent = item.title;
+    image.height = 720;
+    image.addEventListener("error", safeHandler(`Gallery image ${item.src}`, () => {
+      if (version !== renderVersion || failedFiles.has(item.file)) return;
+      console.error(`Could not load gallery image: ${item.src}`);
+      failedFiles.add(item.file);
+      items = items.filter(({ file }) => file !== item.file);
+      galleryIndex = items.length;
+      renderGallery();
+    }), { once: true });
+
+    if (openGalleryModal) {
+      const imageButton = document.createElement("button");
+      imageButton.type = "button";
+      imageButton.className = "gallery-image-button";
+      imageButton.dataset.galleryIndex = String(index);
+      imageButton.setAttribute("aria-label", `Ampliar imagem: ${imageDescription}`);
+      if (isClone) {
+        imageButton.tabIndex = -1;
+        imageButton.setAttribute("aria-hidden", "true");
+      }
+      imageButton.append(image);
+      card.append(imageButton);
+    } else {
+      card.append(image);
+    }
+
+    const caption = document.createElement("figcaption");
     const category = document.createElement("span");
-    category.textContent = item.kind;
-    photo.append(image);
-    caption.append(title, category);
-    card.append(photo, caption);
-    galleryTrack.append(card);
-  });
-  galleryTotal.textContent = String(galleryImages.length).padStart(2, "0");
-
-  function visibleGalleryCards() {
-    if (window.matchMedia("(max-width: 680px)").matches) return 1;
-    if (window.matchMedia("(max-width: 900px)").matches) return 2;
-    return 3;
+    category.textContent = configuration.label;
+    caption.append(category);
+    card.append(caption);
+    return card;
   }
 
-  function goToGalleryItem(index) {
-    const maxIndex = Math.max(0, galleryImages.length - visibleGalleryCards());
-    galleryIndex = (index + maxIndex + 1) % (maxIndex + 1);
-    if (galleryDotCount !== maxIndex + 1 || !galleryDots.querySelector(`[data-index="${galleryIndex}"]`)) {
-      renderGalleryDots(maxIndex + 1);
+  function renderGallery() {
+    renderVersion += 1;
+    const version = renderVersion;
+    track.replaceChildren();
+    total.textContent = String(items.length).padStart(2, "0");
+    emptyMessage.hidden = items.length > 0;
+    controls.hidden = items.length === 0;
+    previous.disabled = items.length < 2;
+    next.disabled = items.length < 2;
+    if (items.length === 0) {
+      current.textContent = "00";
+      clearAutoplay();
+      return;
     }
-    const card = galleryTrack.querySelector(".gallery-card");
-    if (!card) return;
-    const styles = getComputedStyle(galleryTrack);
-    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
-    const step = card.getBoundingClientRect().width + gap;
-    galleryTrack.style.transform = `translate3d(${-galleryIndex * step}px, 0, 0)`;
-    galleryCurrent.textContent = String(galleryIndex + 1).padStart(2, "0");
-    galleryDots.querySelectorAll(".gallery-dot").forEach((dot) => {
-      const active = Number(dot.dataset.index) === galleryIndex;
-      dot.setAttribute("aria-current", String(active));
-    });
-  }
 
-  function renderGalleryDots(count) {
-    galleryDotCount = count;
-    galleryDots.replaceChildren();
-    const visibleDotCount = Math.min(count, 7);
-    const firstDot = Math.max(0, Math.min(galleryIndex - Math.floor(visibleDotCount / 2), count - visibleDotCount));
-    for (let offset = 0; offset < visibleDotCount; offset += 1) {
-      const index = firstDot + offset;
-      const dot = document.createElement("button");
-      dot.className = "gallery-dot";
-      dot.type = "button";
-      dot.dataset.index = String(index);
-      dot.setAttribute("aria-label", `Mostrar sequência ${index + 1} de ${count}`);
-      dot.addEventListener("click", safeHandler("Gallery pagination", () => {
-        goToGalleryItem(index);
-        restartGalleryTimer();
-      }));
-      galleryDots.append(dot);
+    for (let copy = 0; copy < 3; copy += 1) {
+      items.forEach((item, index) => track.append(createCard(item, copy !== 1, version, index)));
     }
+    galleryIndex = items.length;
+    updatePosition(true);
+    syncAutoplay();
   }
 
-  function restartGalleryTimer() {
-    window.clearInterval(galleryTimer);
-    if (!reducedMotion.matches) {
-      galleryTimer = window.setInterval(safeHandler("Gallery autoplay", () => goToGalleryItem(galleryIndex + 1)), 4800);
+  function clearAutoplay() {
+    if (autoplayTimer === null) return;
+    window.clearInterval(autoplayTimer);
+    autoplayTimer = null;
+  }
+
+  function syncAutoplay() {
+    const modalOpen = document.body.classList.contains("gallery-modal-open");
+    const shouldPause = document.hidden || reducedMotion.matches || modalOpen || pointerInside || pointerActive || keyboardFocusWithin;
+    if (!carousel.isConnected || items.length < 2 || shouldPause) {
+      clearAutoplay();
+      return;
     }
+    if (autoplayTimer !== null) return;
+    autoplayTimer = window.setInterval(safeHandler(`Gallery "${key}" autoplay`, () => {
+      if (!carousel.isConnected) {
+        clearAutoplay();
+        return;
+      }
+      move(1);
+    }), 2800);
   }
 
-  if (galleryLightboxClose && galleryLightbox) {
-    galleryLightboxClose.addEventListener("click", safeHandler("Gallery lightbox close", () => galleryLightbox.close()));
-  }
-  if (galleryLightbox) {
-    galleryLightbox.addEventListener("click", safeHandler("Gallery lightbox backdrop", (event) => {
-      if (event.target === galleryLightbox) galleryLightbox.close();
-    }));
-    document.addEventListener("keydown", safeHandler("Gallery lightbox keyboard", (event) => {
-      if (event.key !== "Escape" || !galleryLightbox.open) return;
-      event.preventDefault();
-      galleryLightbox.close();
-    }));
-    galleryLightbox.addEventListener("cancel", safeHandler("Gallery lightbox cancel", (event) => {
-      event.preventDefault();
-      galleryLightbox.close();
-    }));
-    galleryLightbox.addEventListener("close", safeHandler("Gallery lightbox close", restartGalleryTimer));
+  function restartAutoplay() {
+    clearAutoplay();
+    syncAutoplay();
   }
 
-  galleryPrev.addEventListener("click", safeHandler("Previous gallery image", () => {
-    goToGalleryItem(galleryIndex - 1);
-    restartGalleryTimer();
+  function updateKeyboardFocus() {
+    const activeElement = document.activeElement;
+    keyboardFocusWithin = lastInputWasKeyboard
+      && activeElement instanceof Element
+      && carousel.contains(activeElement);
+    syncAutoplay();
+  }
+
+  function move(directionMultiplier, manual = false) {
+    if (items.length < 2) return;
+    const delta = directionMultiplier * directionStep;
+    let target = galleryIndex + delta;
+    if (target < 0 || target >= items.length * 2) {
+      galleryIndex += target < 0 ? items.length : -items.length;
+      updatePosition(true);
+      target = galleryIndex + delta;
+    }
+    galleryIndex = target;
+    updatePosition(false, manual);
+  }
+
+  function navigateOnSwipe(distance) {
+    if (Math.abs(distance) <= 40) return;
+    const swipedInCarouselDirection = (distance < 0) === (direction === "left");
+    move(swipedInCarouselDirection ? 1 : -1, true);
+    suppressNextClick = true;
+    window.clearTimeout(suppressClickTimer);
+    suppressClickTimer = window.setTimeout(() => {
+      suppressNextClick = false;
+    }, 0);
+  }
+
+  previous.addEventListener("click", safeHandler(`Gallery "${key}" previous`, () => {
+    move(-1, true);
+    restartAutoplay();
   }));
-  galleryNext.addEventListener("click", safeHandler("Next gallery image", () => {
-    goToGalleryItem(galleryIndex + 1);
-    restartGalleryTimer();
+  next.addEventListener("click", safeHandler(`Gallery "${key}" next`, () => {
+    move(1, true);
+    restartAutoplay();
   }));
-  galleryViewport.addEventListener("mouseenter", safeHandler("Pause gallery", () => window.clearInterval(galleryTimer)));
-  galleryViewport.addEventListener("mouseleave", safeHandler("Resume gallery", restartGalleryTimer));
-  galleryViewport.addEventListener("touchstart", safeHandler("Touch pause gallery", () => {
-    window.clearInterval(galleryTimer);
-    window.clearTimeout(galleryTouchTimer);
-  }), { passive: true });
-  ["touchend", "touchcancel"].forEach((eventName) => {
-    galleryViewport.addEventListener(eventName, safeHandler("Touch resume gallery", () => {
-      window.clearTimeout(galleryTouchTimer);
-      galleryTouchTimer = window.setTimeout(safeHandler("Touch resume gallery", restartGalleryTimer), 350);
-    }), { passive: true });
-  });
 
-  let resizeTimer;
-  window.addEventListener("resize", safeHandler("Gallery resize", () => {
+  carousel.addEventListener("pointerenter", safeHandler(`Gallery "${key}" pointer enter`, (event) => {
+    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+    pointerInside = true;
+    freezeTrack();
+    lastInputWasKeyboard = false;
+    keyboardFocusWithin = false;
+    syncAutoplay();
+  }));
+  carousel.addEventListener("pointerleave", safeHandler(`Gallery "${key}" pointer leave`, (event) => {
+    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+    pointerInside = false;
+    if (!pointerActive && !document.body.classList.contains("gallery-modal-open")) resumeTrack();
+    syncAutoplay();
+  }));
+  carousel.addEventListener("focusin", safeHandler(`Gallery "${key}" focus in`, updateKeyboardFocus));
+  carousel.addEventListener("focusout", safeHandler(`Gallery "${key}" focus out`, () => {
+    Promise.resolve().then(safeHandler(`Gallery "${key}" focus update`, updateKeyboardFocus));
+  }));
+  carousel.addEventListener("keydown", safeHandler(`Gallery "${key}" keyboard interaction`, () => {
+    if (!(document.activeElement instanceof Element) || !carousel.contains(document.activeElement)) return;
+    lastInputWasKeyboard = true;
+    keyboardFocusWithin = true;
+    syncAutoplay();
+  }));
+  document.addEventListener("keydown", safeHandler(`Gallery "${key}" keyboard modality`, () => {
+    lastInputWasKeyboard = true;
+  }));
+  document.addEventListener("pointerdown", safeHandler(`Gallery "${key}" pointer modality`, () => {
+    lastInputWasKeyboard = false;
+    keyboardFocusWithin = false;
+    syncAutoplay();
+  }));
+
+  viewport.addEventListener("pointerdown", safeHandler(`Gallery "${key}" pointer start`, (event) => {
+    if ((event.pointerType === "mouse" && event.button !== 0) || pointerId !== null) return;
+    const captureTarget = event.target instanceof Element
+      ? event.target.closest(".gallery-image-button") || viewport
+      : viewport;
+    if (typeof captureTarget.setPointerCapture === "function") {
+      captureTarget.setPointerCapture(event.pointerId);
+    }
+    pointerStartX = event.clientX;
+    pointerCurrentX = event.clientX;
+    pointerId = event.pointerId;
+    pointerActive = true;
+    freezeTrack();
+    keyboardFocusWithin = false;
+    syncAutoplay();
+  }));
+  viewport.addEventListener("pointermove", safeHandler(`Gallery "${key}" pointer move`, (event) => {
+    if (event.pointerId === pointerId) pointerCurrentX = event.clientX;
+  }));
+  document.addEventListener("pointerup", safeHandler(`Gallery "${key}" pointer end`, (event) => {
+    if (event.pointerId !== pointerId) return;
+    const distance = pointerStartX === null ? 0 : event.clientX - pointerStartX;
+    pointerStartX = null;
+    pointerCurrentX = null;
+    pointerId = null;
+    pointerActive = false;
+    resumeTrack();
+    navigateOnSwipe(distance);
+    syncAutoplay();
+  }));
+  document.addEventListener("pointercancel", safeHandler(`Gallery "${key}" pointer cancel`, (event) => {
+    if (event.pointerId !== pointerId) return;
+    const distance = pointerStartX === null || pointerCurrentX === null
+      ? 0
+      : pointerCurrentX - pointerStartX;
+    pointerStartX = null;
+    pointerCurrentX = null;
+    pointerId = null;
+    pointerActive = false;
+    if (!document.body.classList.contains("gallery-modal-open")) resumeTrack();
+    navigateOnSwipe(distance);
+    syncAutoplay();
+  }));
+  viewport.addEventListener("click", safeHandler(`Gallery "${key}" image click`, (event) => {
+    if (!(event.target instanceof Element)) return;
+    const imageButton = event.target.closest(".gallery-image-button");
+    if (!imageButton || !viewport.contains(imageButton)) return;
+    if (suppressNextClick) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (!openGalleryModal) {
+      console.error(`Cannot open gallery image in "${key}" because the gallery modal is unavailable.`);
+      return;
+    }
+    clearAutoplay();
+    const itemIndex = Number(imageButton.dataset.galleryIndex);
+    const item = items[itemIndex % items.length];
+    if (!Number.isInteger(itemIndex) || !item) {
+      console.error(`Cannot find the selected image in gallery "${key}".`);
+      return;
+    }
+    openGalleryModal(item, configuration, imageButton);
+  }));
+
+  document.addEventListener("visibilitychange", safeHandler(`Gallery "${key}" visibility`, syncAutoplay));
+  document.addEventListener("gallery-modal-open", safeHandler(`Gallery "${key}" modal open`, () => {
+    freezeTrack();
+    clearAutoplay();
+  }));
+  document.addEventListener("gallery-modal-close", safeHandler(`Gallery "${key}" modal close`, () => {
+    if (!pointerInside && !pointerActive) resumeTrack();
+    syncAutoplay();
+  }));
+
+  window.addEventListener("resize", safeHandler(`Gallery "${key}" resize`, () => {
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(safeHandler("Gallery resize", () => {
-      renderGalleryDots(Math.max(0, galleryImages.length - visibleGalleryCards()) + 1);
-      goToGalleryItem(galleryIndex);
-    }), 180);
+    resizeTimer = window.setTimeout(safeHandler(`Gallery "${key}" resize`, () => updatePosition(true)), 180);
   }));
+
+  renderGallery();
+  return {
+    updateMotionPreference() {
+      syncAutoplay();
+    }
+  };
+}
+
+runSafely("Gallery initialization", () => {
+  const carousels = document.querySelectorAll(".gallery-carousel[data-gallery]");
+  const instances = [];
+  carousels.forEach((carousel) => {
+    const instance = runSafely(`Gallery "${carousel.dataset.gallery}" initialization`, () => initializeGallery(carousel));
+    if (instance) instances.push(instance);
+  });
   reducedMotion.addEventListener("change", safeHandler("Gallery motion preference", (event) => {
     document.documentElement.classList.toggle("motion-reduced", event.matches);
-    restartGalleryTimer();
-    goToGalleryItem(galleryIndex);
+    instances.forEach(({ updateMotionPreference }) => updateMotionPreference());
   }));
-  goToGalleryItem(0);
-  restartGalleryTimer();
 });
 
 function setupRiderReveal() {
